@@ -2,7 +2,7 @@
 import Cookies from "js-cookie";
 import { useState } from "react";
 import { useMutation } from "@apollo/client/react";
-import { ArrowLeft, Mail } from "lucide-react";
+import { ArrowLeft, LoaderCircle, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -26,6 +26,7 @@ import {
   SignInVariables,
 } from "@/graphql/types/auth";
 import { useAuthStore } from "@/stores/auth-store";
+import { span } from "framer-motion/client";
 
 export function LoginForm() {
   const router = useRouter();
@@ -202,8 +203,18 @@ export function LoginForm() {
               </p>
             )}
 
-            <Button type="submit" className="w-full" disabled={loading}>
-              {signInLoading ? "Вход..." : "Войти"}
+            <Button
+              type="submit"
+              className="w-full flex items-center justify-between"
+              disabled={loading}
+            >
+              {signInLoading ? (
+                <span className="transition-all duration-300  animate-spin">
+                  <LoaderCircle />
+                </span>
+              ) : (
+                "Войти"
+              )}
             </Button>
           </form>
 

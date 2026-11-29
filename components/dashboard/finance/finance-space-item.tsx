@@ -1,3 +1,5 @@
+"use client";
+
 import {
   DropdownMenu,
   DropdownMenuTrigger,
@@ -8,7 +10,7 @@ import {
 import { FinanceSpaceType } from "@/graphql/types/financeSpaces";
 import { useFinanceSpace } from "@/lib/contexts/finance-space-context";
 import { EllipsisVertical, Pencil, Trash2 } from "lucide-react";
-import router from "next/router";
+import { useRouter } from "@/i18n/navigation";
 
 interface SpaceItemProps {
   spaceItem: FinanceSpaceType;
@@ -17,7 +19,7 @@ interface SpaceItemProps {
 export default function FinanceSpaceItem({ spaceItem }: SpaceItemProps) {
   const { selectedSpace, setSelectedSpace } = useFinanceSpace();
   const activeSpaceID = selectedSpace?.id === spaceItem.id;
-
+  const router = useRouter();
   return (
     <div
       onClick={() => setSelectedSpace(spaceItem)}
@@ -46,7 +48,7 @@ export default function FinanceSpaceItem({ spaceItem }: SpaceItemProps) {
         <DropdownMenuContent align="end" className="w-44">
           <DropdownMenuItem
             onClick={() =>
-              router.push(`/dashboard/finance/${spaceItem.slug}/settings`)
+              router.push(`/dashboard/finance/spaces/${spaceItem.slug}/edit`)
             }
           >
             <Pencil className="mr-2 h-4 w-4" />

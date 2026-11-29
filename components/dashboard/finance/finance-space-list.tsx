@@ -15,7 +15,13 @@ export default function FinanceSpaceList() {
   );
 
   const spaceItems = data?.financeSpaces ?? [];
-  const { selectedSpace, setSelectedSpace } = useFinanceSpace();
+
+  const { selectedSpace, setSelectedSpace, setLoading } = useFinanceSpace();
+
+  useEffect(() => {
+    setLoading(loading);
+  }, [loading, setLoading]);
+
   useEffect(() => {
     if (!selectedSpace && spaceItems.length > 0) {
       setSelectedSpace(spaceItems[0]);
@@ -23,7 +29,16 @@ export default function FinanceSpaceList() {
   }, [spaceItems, selectedSpace, setSelectedSpace]);
 
   if (loading) {
-    return <p>Загрузка финансов...</p>;
+    return (
+      <div className="flex items-center gap-x-2.5">
+        {[1, 2, 3].map((item) => (
+          <div
+            key={item}
+            className="h-13 w-28 animate-pulse rounded-lg bg-gray-200 dark:bg-gray-800"
+          />
+        ))}
+      </div>
+    );
   }
 
   if (error) {
