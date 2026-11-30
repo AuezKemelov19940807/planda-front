@@ -12,8 +12,8 @@ import {
 } from "lucide-react";
 
 import FinanceTransactionList from "./finance-transaction-list";
-import { useState } from "react";
 
+import { useState, useEffect } from "react";
 import "react-calendar/dist/Calendar.css";
 import {
   Briefcase,
@@ -184,7 +184,19 @@ export default function Finance() {
     error: transactionsError,
   } = useFinanceTransactions();
 
-  const { selectedSpace, setSelectedSpace } = useFinanceSpace();
+  const {
+    data: spacesData,
+    loading: spacesLoading,
+    error: spacesError,
+  } = useQuery<FinanceSpaceResponseType>(FINANCE_SPACES);
+
+  const {
+    financeSpaces,
+    setFinanceSpaces,
+    selectedSpace,
+    setSelectedSpace,
+    setLoading,
+  } = useFinanceSpace();
   const transactions = transactionsData?.transactions ?? [];
 
   const income = transactions.reduce(
@@ -257,6 +269,22 @@ export default function Finance() {
     income > 0 ? Math.min((expense / income) * 100, 100) : 0;
 
   const remainingPercentage = 100 - expensePercentage;
+
+  useEffect(() => {
+    setLoading(spacesLoading);
+  }, [spacesLoading, setLoading]);
+
+  useEffect(() => {
+    if (!spacesData?.financeSpaces) return;
+
+    const spaces = spacesData.financeSpaces;
+
+    setFinanceSpaces(spaces);
+
+    if (!selectedSpace) {
+      setSelectedSpace(spaces[0] ?? null);
+    }
+  }, [spacesData, setFinanceSpaces, selectedSpace, setSelectedSpace]);
 
   return (
     <div>

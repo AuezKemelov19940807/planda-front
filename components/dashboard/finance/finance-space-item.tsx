@@ -22,10 +22,9 @@ export default function FinanceSpaceItem({ spaceItem }: SpaceItemProps) {
   const router = useRouter();
   return (
     <div
-      onClick={() => setSelectedSpace(spaceItem)}
       className={`
-    group cursor-pointer inline-flex items-center gap-x-2.5
-    rounded-lg py-2.5 pl-4 pr-2.5
+    group cursor-pointer inline-flex items-center 
+    rounded-lg 
     transition-all duration-200
     ${
       activeSpaceID
@@ -34,7 +33,12 @@ export default function FinanceSpaceItem({ spaceItem }: SpaceItemProps) {
     }
   `}
     >
-      <button type="button" key={spaceItem.id} className="cursor-pointer">
+      <button
+        type="button"
+        key={spaceItem.id}
+        className="cursor-pointer py-2.5 pl-4 pr-2.5"
+        onClick={() => setSelectedSpace(spaceItem)}
+      >
         <span>{spaceItem.name}</span>
       </button>
       <DropdownMenu>

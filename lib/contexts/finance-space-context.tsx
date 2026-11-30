@@ -4,6 +4,8 @@ import { createContext, useContext, useState, ReactNode } from "react";
 import { FinanceSpaceType } from "@/graphql/types/financeSpaces";
 
 interface FinanceSpaceContextType {
+  financeSpaces: FinanceSpaceType[];
+  setFinanceSpaces: (spaces: FinanceSpaceType[]) => void;
   selectedSpace: FinanceSpaceType | null;
   setSelectedSpace: (space: FinanceSpaceType) => void;
   loading: boolean;
@@ -13,6 +15,7 @@ interface FinanceSpaceContextType {
 const FinanceSpaceContext = createContext<FinanceSpaceContextType | null>(null);
 
 export function FinanceSpaceProvider({ children }: { children: ReactNode }) {
+  const [financeSpaces, setFinanceSpaces] = useState<FinanceSpaceType[]>([]);
   const [selectedSpace, setSelectedSpace] = useState<FinanceSpaceType | null>(
     null,
   );
@@ -22,6 +25,10 @@ export function FinanceSpaceProvider({ children }: { children: ReactNode }) {
   return (
     <FinanceSpaceContext.Provider
       value={{
+
+          financeSpaces,
+        setFinanceSpaces,
+
         selectedSpace,
         setSelectedSpace,
         loading,
