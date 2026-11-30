@@ -1,5 +1,6 @@
 "use client";
-import { useEffect, useState } from "react";
+
+import { useEffect } from "react";
 import { FINANCE_SPACES } from "@/graphql/queries/finance/queries/financeSpaces";
 import { FinanceSpaceResponseType } from "@/graphql/types/financeSpaces";
 import { useQuery } from "@apollo/client/react";
@@ -14,19 +15,29 @@ export default function FinanceSpaceList() {
     },
   );
 
-  const spaceItems = data?.financeSpaces ?? [];
+  const {
+    financeSpaces,
+    setFinanceSpaces,
+    selectedSpace,
+    setSelectedSpace,
+    setLoading,
+  } = useFinanceSpace();
 
-  const { selectedSpace, setSelectedSpace, setLoading } = useFinanceSpace();
-
+  // Синхронизируем загрузку
   useEffect(() => {
     setLoading(loading);
   }, [loading, setLoading]);
 
+  // Загружаем данные из Apollo в Context
   useEffect(() => {
-    if (!selectedSpace && spaceItems.length > 0) {
-      setSelectedSpace(spaceItems[0]);
+    if (!data?.financeSpaces) return;
+
+    setFinanceSpaces(data.financeSpaces);
+
+    if (!selectedSpace) {
+      setSelectedSpace(data.financeSpaces[0] ?? null);
     }
-  }, [spaceItems, selectedSpace, setSelectedSpace]);
+  }, [data, setFinanceSpaces, selectedSpace, setSelectedSpace]);
 
   if (loading) {
     return (
@@ -47,7 +58,7 @@ export default function FinanceSpaceList() {
 
   return (
     <div className="flex items-center gap-x-2.5">
-      {spaceItems.map((spaceItem) => (
+      {financeSpaces.map((spaceItem) => (
         <FinanceSpaceItem key={spaceItem.id} spaceItem={spaceItem} />
       ))}
     </div>

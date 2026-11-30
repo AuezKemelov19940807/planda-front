@@ -11,15 +11,64 @@ import { FinanceSpaceType } from "@/graphql/types/financeSpaces";
 import { useFinanceSpace } from "@/lib/contexts/finance-space-context";
 import { EllipsisVertical, Pencil, Trash2 } from "lucide-react";
 import { useRouter } from "@/i18n/navigation";
+import { useMutation } from "@apollo/client/react";
+import { DELETE_FINANCE_SPACE } from "@/graphql/queries/finance/mutations/deleteSpace";
 
 interface SpaceItemProps {
   spaceItem: FinanceSpaceType;
 }
 
+interface DeleteFinanceSpaceResponse {
+  deleteFinanceSpace: boolean;
+}
+
+interface DeleteFinanceSpaceVariables {
+  id: string;
+}
+
 export default function FinanceSpaceItem({ spaceItem }: SpaceItemProps) {
-  const { selectedSpace, setSelectedSpace } = useFinanceSpace();
+  const { selectedSpace, setSelectedSpace, financeSpaces, setFinanceSpaces } =
+    useFinanceSpace();
   const activeSpaceID = selectedSpace?.id === spaceItem.id;
   const router = useRouter();
+
+  const [deleteFinanceSpace, { loading: deleting }] = useMutation<
+    DeleteFinanceSpaceResponse,
+    DeleteFinanceSpaceVariables
+  >(DELETE_FINANCE_SPACE);
+
+  const handleDelete = async () => {
+    if (deleting) return;
+
+    const confirmed = window.confirm(
+      `Удалить пространство "${spaceItem.name}"?`,
+    );
+
+    if (!confirmed) return;
+
+    try {
+      const { data } = await deleteFinanceSpace({
+        variables: {
+          id: spaceItem.id,
+        },
+      });
+
+      if (data?.deleteFinanceSpace !== true) return;
+
+      const updatedSpaces = financeSpaces.filter(
+        (space) => space.id !== spaceItem.id,
+      );
+
+      setFinanceSpaces(updatedSpaces);
+
+      if (activeSpaceID) {
+        setSelectedSpace(updatedSpaces[0] ?? null);
+      }
+    } catch (error) {
+      console.error("Ошибка удаления пространства:", error);
+    }
+  };
+
   return (
     <div
       className={`
@@ -35,7 +84,6 @@ export default function FinanceSpaceItem({ spaceItem }: SpaceItemProps) {
     >
       <button
         type="button"
-        key={spaceItem.id}
         className="cursor-pointer py-2.5 pl-4 pr-2.5"
         onClick={() => setSelectedSpace(spaceItem)}
       >
@@ -62,11 +110,12 @@ export default function FinanceSpaceItem({ spaceItem }: SpaceItemProps) {
           <DropdownMenuSeparator />
 
           <DropdownMenuItem
-            onClick={() => console.log("Удаление:", spaceItem.id)}
+            onClick={handleDelete}
+            disabled={deleting}
             className="text-destructive focus:text-destructive"
           >
             <Trash2 className="mr-2 h-4 w-4" />
-            Удалить
+            {deleting ? "Удаление..." : "Удалить"}
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>

@@ -277,14 +277,12 @@ export default function Finance() {
   useEffect(() => {
     if (!spacesData?.financeSpaces) return;
 
-    const spaces = spacesData.financeSpaces;
-
-    setFinanceSpaces(spaces);
+    setFinanceSpaces(spacesData.financeSpaces);
 
     if (!selectedSpace) {
-      setSelectedSpace(spaces[0] ?? null);
+      setSelectedSpace(spacesData.financeSpaces[0] ?? null);
     }
-  }, [spacesData, setFinanceSpaces, selectedSpace, setSelectedSpace]);
+  }, [spacesData, setFinanceSpaces, setSelectedSpace]);
 
   return (
     <div>
