@@ -41,9 +41,6 @@ const incomes = [
 
 export default function FinanceTransactionList({
   title,
-  totalLabel,
-  total,
-  color,
   iconBg,
   items,
   action,

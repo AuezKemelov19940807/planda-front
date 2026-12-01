@@ -40,6 +40,11 @@ export default function FinanceSpaceItem({ spaceItem }: SpaceItemProps) {
   const handleDelete = async () => {
     if (deleting) return;
 
+    if (spaceItem.isDefault) {
+      window.alert('Пространство "Personal" нельзя удалить.');
+      return;
+    }
+
     const confirmed = window.confirm(
       `Удалить пространство "${spaceItem.name}"?`,
     );
@@ -68,7 +73,6 @@ export default function FinanceSpaceItem({ spaceItem }: SpaceItemProps) {
       console.error("Ошибка удаления пространства:", error);
     }
   };
-
   return (
     <div
       className={`
@@ -99,23 +103,29 @@ export default function FinanceSpaceItem({ spaceItem }: SpaceItemProps) {
 
         <DropdownMenuContent align="end" className="w-44">
           <DropdownMenuItem
+            disabled={spaceItem.isDefault}
             onClick={() =>
               router.push(`/dashboard/finance/spaces/${spaceItem.slug}/edit`)
             }
           >
             <Pencil className="mr-2 h-4 w-4" />
-            Редактировать
+            {spaceItem.isDefault
+              ? "Нельзя редактировать Personal"
+              : "Редактировать"}
           </DropdownMenuItem>
-
           <DropdownMenuSeparator />
 
           <DropdownMenuItem
             onClick={handleDelete}
-            disabled={deleting}
+            disabled={deleting || spaceItem.isDefault}
             className="text-destructive focus:text-destructive"
           >
             <Trash2 className="mr-2 h-4 w-4" />
-            {deleting ? "Удаление..." : "Удалить"}
+            {spaceItem.isDefault
+              ? "Нельзя удалить Personal"
+              : deleting
+                ? "Удаление..."
+                : "Удалить"}
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>

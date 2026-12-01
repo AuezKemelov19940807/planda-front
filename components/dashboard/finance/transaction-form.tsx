@@ -3,9 +3,6 @@
 import { AnimatePresence, motion } from "framer-motion";
 import "react-datepicker/dist/react-datepicker.css";
 import {
-  Briefcase,
-  Laptop,
-  TrendingUp,
   Landmark,
   Gift,
   Wallet,
@@ -16,7 +13,6 @@ import {
   Shapes,
   ChevronDown,
   MessageCircle,
-  CalendarCheck,
   LucideIcon,
   BriefcaseBusiness,
   Car,
@@ -29,6 +25,7 @@ import {
   ShoppingCart,
   UtensilsCrossed,
   CalendarDays,
+  CirclePlus,
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import DatePicker from "react-datepicker";
@@ -45,21 +42,6 @@ interface TransactionFormProps {
 }
 
 const incomeCategories: FinanceCategory[] = [
-  {
-    id: 1,
-    title: "Зарплата",
-    icon: Briefcase,
-  },
-  {
-    id: 2,
-    title: "Фриланс",
-    icon: Laptop,
-  },
-  {
-    id: 3,
-    title: "Бизнес",
-    icon: TrendingUp,
-  },
   {
     id: 4,
     title: "Инвестиции",
@@ -272,6 +254,14 @@ export default function TransactionForm({
                       </li>
                     );
                   })}
+                  <li className="flex items-center gap-x-4 px-4 py-2 hover:bg-gray-100 dark:hover:bg-dark-gray cursor-pointer">
+                    <span
+                      className={`${color.bg} w-10 h-10 rounded-full flex items-center justify-center`}
+                    >
+                      <CirclePlus color="white" />
+                    </span>
+                    <span>Добавить категорию</span>
+                  </li>
                 </ul>
               </motion.div>
             )}

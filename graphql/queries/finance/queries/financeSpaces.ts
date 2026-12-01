@@ -6,6 +6,7 @@ export const FINANCE_SPACES = gql`
       id
       name
       slug
+      isDefault
     }
   }
 `;

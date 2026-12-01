@@ -1,0 +1,37 @@
+"use client";
+import { CATEGORIES } from "@/graphql/category/queries/category-items";
+import { useFinanceSpace } from "@/lib/contexts/finance-space-context";
+
+import { useQuery } from "@apollo/client/react";
+import CategoryItems from "./category-items";
+
+interface CategoryComponentProps {
+  slug: string;
+}
+
+export default function Category({ slug }: CategoryComponentProps) {
+  const { financeSpaces } = useFinanceSpace();
+
+  const space = financeSpaces.find((item) => item.slug === slug);
+
+  const { data, loading, error } = useQuery<CategoryResponseProps>(CATEGORIES, {
+    variables: {
+      financeSpaceId: space?.id,
+    },
+    fetchPolicy: "network-only",
+  });
+
+  return (
+    <div>
+      <h2 className="font-semibold text-xl">Категории</h2>
+      <span> {slug} </span>
+      {loading ? (
+        <p>Идет загрузка...</p>
+      ) : error ? (
+        <p>{error.message}</p>
+      ) : (
+        <CategoryItems categoryItems={data?.categories ?? []} />
+      )}
+    </div>
+  );
+}

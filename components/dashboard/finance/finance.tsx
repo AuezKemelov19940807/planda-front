@@ -1,7 +1,5 @@
 "use client";
 import {
-  ArrowDownRight,
-  ArrowUpRight,
   BriefcaseBusiness,
   Car,
   Laptop,
@@ -34,19 +32,13 @@ import { FinanceSpaceResponseType } from "@/graphql/types/financeSpaces";
 import { useQuery } from "@apollo/client/react";
 
 import DashboardCalendar from "./dashboard-calendar";
-import { TRANSACTIONS } from "@/graphql/queries/finance/queries/transactions";
 
-import { TransactionsResponse } from "@/graphql/queries/finance/types/transaction";
-import { Link, useRouter } from "@/i18n/navigation";
+import { Link } from "@/i18n/navigation";
 
 import FinanceSpace from "./finance-space";
 import { useFinanceTransactions } from "@/lib/hooks/use-finance-transactions";
 import { useFinanceSpace } from "@/lib/contexts/finance-space-context";
 import FinanceOverviewCard from "./finance-overview-card";
-
-type ValuePiece = Date | null;
-
-type Value = ValuePiece | [ValuePiece, ValuePiece];
 
 export default function Finance() {
   const [selectedDate, setSelectedDate] = useState<Date>(new Date());

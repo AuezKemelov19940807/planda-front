@@ -6,6 +6,7 @@ export interface FinanceSpaceType {
   id: string;
   name: string;
   slug: string;
+  isDefault: boolean;
 }
 
 export type CreateFinanceSpaceResponse = {
