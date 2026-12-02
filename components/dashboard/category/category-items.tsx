@@ -1,4 +1,5 @@
 import CategoryItem from "./category-item";
+import CreateCategoryButton from "./create-category-button";
 
 interface CategoryItemsComponentProps {
   categoryItems: CategoryProps[];
@@ -13,16 +14,16 @@ export default function CategoryItems({
       <p className="text-sm text-muted-foreground">
         Создайте первую категорию, чтобы организовать свои расходы и доходы.
       </p>
+      <CreateCategoryButton />
     </div>
   ) : (
     <>
-      <div className="flex flex-col gap-y-2">
+      <div className="flex flex-col gap-y-2 w-full max-w-md">
         {categoryItems.map((item) => (
           <CategoryItem key={item.id} categoryItem={item} />
         ))}
+        <CreateCategoryButton />
       </div>
-
-      <button className="cursor-pointer mx-auto w-full pt-5">Create</button>
     </>
   );
 }

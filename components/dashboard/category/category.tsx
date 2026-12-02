@@ -10,7 +10,7 @@ interface CategoryComponentProps {
 }
 
 export default function Category({ slug }: CategoryComponentProps) {
-  const { financeSpaces } = useFinanceSpace();
+  const { financeSpaces, loading: spacesLoading } = useFinanceSpace();
 
   const space = financeSpaces.find((item) => item.slug === slug);
 
@@ -18,6 +18,7 @@ export default function Category({ slug }: CategoryComponentProps) {
     variables: {
       financeSpaceId: space?.id,
     },
+    skip: spacesLoading || !space?.id,
     fetchPolicy: "network-only",
   });
 
