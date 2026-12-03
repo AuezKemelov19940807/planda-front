@@ -15,29 +15,22 @@ export default function FinanceSpaceList() {
     },
   );
 
-  const {
-    financeSpaces,
-    setFinanceSpaces,
-    selectedSpace,
-    setSelectedSpace,
-    setLoading,
-  } = useFinanceSpace();
+  const { financeSpaces, setFinanceSpaces, selectedSpace, setSelectedSpace } =
+    useFinanceSpace();
 
-  // Синхронизируем загрузку
-  useEffect(() => {
-    setLoading(loading);
-  }, [loading, setLoading]);
-
-  // Загружаем данные из Apollo в Context
   useEffect(() => {
     if (!data?.financeSpaces) return;
 
     setFinanceSpaces(data.financeSpaces);
 
-    if (!selectedSpace) {
+    const currentSpace = data.financeSpaces.find(
+      (space) => space.id === selectedSpace?.id,
+    );
+
+    if (!currentSpace) {
       setSelectedSpace(data.financeSpaces[0] ?? null);
     }
-  }, [data, setFinanceSpaces, selectedSpace, setSelectedSpace]);
+  }, [data, selectedSpace?.id, setFinanceSpaces, setSelectedSpace]);
 
   if (loading) {
     return (

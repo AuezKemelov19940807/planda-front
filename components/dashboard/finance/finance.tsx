@@ -182,13 +182,8 @@ export default function Finance() {
     error: spacesError,
   } = useQuery<FinanceSpaceResponseType>(FINANCE_SPACES);
 
-  const {
-    financeSpaces,
-    setFinanceSpaces,
-    selectedSpace,
-    setSelectedSpace,
-    setLoading,
-  } = useFinanceSpace();
+  const { financeSpaces, setFinanceSpaces, selectedSpace, setSelectedSpace } =
+    useFinanceSpace();
   const transactions = transactionsData?.transactions ?? [];
 
   const income = transactions.reduce(
@@ -261,10 +256,6 @@ export default function Finance() {
     income > 0 ? Math.min((expense / income) * 100, 100) : 0;
 
   const remainingPercentage = 100 - expensePercentage;
-
-  useEffect(() => {
-    setLoading(spacesLoading);
-  }, [spacesLoading, setLoading]);
 
   useEffect(() => {
     if (!spacesData?.financeSpaces) return;

@@ -79,7 +79,7 @@ interface CategoryIconItem {
   name: string;
   label: string;
   Icon: LucideIcon;
-  type: CategoryType;
+  type?: CategoryType;
 }
 
 export const CATEGORY_ICONS: CategoryIconItem[] = [

@@ -205,15 +205,17 @@ export function LoginForm() {
 
             <Button
               type="submit"
-              className="w-full flex items-center justify-between"
+              className=" flex items-center w-full justify-between"
               disabled={loading}
             >
               {signInLoading ? (
-                <span className="transition-all duration-300  animate-spin">
+                <span className="transition-all duration-300  animate-spin flex items-center justify-center w-full">
                   <LoaderCircle />
                 </span>
               ) : (
-                "Войти"
+                <span className="flex items-center justify-center w-full">
+                  Войти
+                </span>
               )}
             </Button>
           </form>

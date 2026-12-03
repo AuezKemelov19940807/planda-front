@@ -48,13 +48,10 @@ export function DashboardLayoutClient({
 
   return (
     <div className="flex min-h-screen flex-col">
-      {/* Header */}
-      {/* <DashboardHeader user={user} /> */}
-
-      {/* Body */}
       <div className="flex flex-1">
+        {/* Side Bar */}
         <DashboardSidebar user={user} />
-        <div className="p-10 w-full">
+        <div className="p-10 w-full md:ml-64">
           <div className="pb-7 flex items-end gap-x-3 justify-end">
             <ModeToggle />
             <Notification />

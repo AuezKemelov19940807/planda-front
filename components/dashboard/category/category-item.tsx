@@ -1,5 +1,6 @@
 import CategoryIcon from "@/components/common/CategoryIcon";
-import { Pencil, Trash2 } from "lucide-react";
+import UpdateCategoryButton from "./update-category-button";
+import RemoveCategoryButton from "./remove-category-button";
 
 interface CategoryItemComponentProps {
   categoryItem: CategoryProps;
@@ -25,19 +26,8 @@ export default function CategoryItem({
       </div>
 
       <div className="flex items-center gap-1">
-        <button
-          className="flex size-9 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-          aria-label="Изменить категорию"
-        >
-          <Pencil size={16} />
-        </button>
-
-        <button
-          className="flex size-9 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-destructive/10 hover:text-destructive"
-          aria-label="Удалить категорию"
-        >
-          <Trash2 size={16} />
-        </button>
+        <UpdateCategoryButton categoryItem={categoryItem} />
+        <RemoveCategoryButton categoryItemID={categoryItem.id} />
       </div>
     </div>
   );
