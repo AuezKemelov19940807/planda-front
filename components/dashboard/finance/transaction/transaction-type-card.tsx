@@ -3,8 +3,8 @@ import { Check, LucideIcon } from "lucide-react";
 interface TransactionTypeCardProps {
   title: string;
   description: string;
-  value: "income" | "expense";
-  transactionType: "income" | "expense" | null;
+  value: "INCOME" | "EXPENSE";
+  transactionType: "INCOME" | "EXPENSE" | null;
   onClick: () => void;
   color: "green" | "red";
   Icon: LucideIcon;

@@ -3,8 +3,6 @@
 import FinanceSpaceList from "./finance-space-list";
 import FinanceSpaceAdd from "./finance-space-add";
 
-
-
 export default function FinanceSpace() {
   return (
     <div className="flex items-center gap-x-5">

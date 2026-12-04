@@ -1,10 +1,10 @@
 "use client";
 
+import { TransactionType } from "@/graphql/queries/finance/types/transaction";
 import { useFinanceSpace } from "@/lib/contexts/finance-space-context";
 import { useFinanceTransactions } from "@/lib/hooks/use-finance-transactions";
 import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 
-type TransactionType = "income" | "expense";
 type ModalMode = "select" | "direct";
 
 interface FinanceOverviewCardProps {

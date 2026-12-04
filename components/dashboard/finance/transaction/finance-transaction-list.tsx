@@ -20,25 +20,6 @@ type FinanceTransactionListProps = {
   action?: () => void;
 };
 
-const incomes = [
-  {
-    id: 1,
-    icon: BriefcaseBusiness,
-    title: "Жалақы",
-    description: "Негізгі жұмыс",
-    amount: "400 000 тг",
-    time: "05:32",
-  },
-  {
-    id: 2,
-    icon: Laptop,
-    title: "Фриланс",
-    description: "Upwork",
-    amount: "250 000 тг",
-    time: "08:11",
-  },
-];
-
 export default function FinanceTransactionList({
   title,
   iconBg,

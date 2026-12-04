@@ -2,7 +2,7 @@
 
 import { useQuery } from "@apollo/client/react";
 
-import { TRANSACTIONS } from "@/graphql/queries/finance/queries/transactions";
+import { TRANSACTIONS } from "@/graphql/transaction/queries/transactions";
 import { TransactionsResponse } from "@/graphql/queries/finance/types/transaction";
 import { useFinanceSpace } from "../contexts/finance-space-context";
 

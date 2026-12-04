@@ -4,9 +4,9 @@ import { Dispatch, SetStateAction, useState } from "react";
 
 import TransactionForm from "./transaction-form";
 import TransactionTypeCard from "./transaction-type-card";
-import DividerFinance from "./divider-finance";
+import DividerFinance from "../divider-finance";
 import { div } from "framer-motion/client";
-type TransactionType = "income" | "expense";
+import { TransactionType } from "@/graphql/queries/finance/types/transaction";
 
 interface ModalContentProps {
   onClose: () => void;
@@ -27,7 +27,7 @@ export function TransactionModalContent({
 
       <h2 className="text-xl font-semibold">
         {modalMode === "direct"
-          ? transactionType === "income"
+          ? transactionType === "INCOME"
             ? "Добавить доход"
             : "Добавить расход"
           : "Что хотите добавить?"}
@@ -39,9 +39,9 @@ export function TransactionModalContent({
             <TransactionTypeCard
               title="Доход"
               description="Полученные деньги"
-              value="income"
+              value="INCOME"
               transactionType={transactionType}
-              onClick={() => setTransactionType("income")}
+              onClick={() => setTransactionType("INCOME")}
               color="green"
               Icon={ArrowDown}
             />
@@ -49,9 +49,9 @@ export function TransactionModalContent({
             <TransactionTypeCard
               title="Расход"
               description="Потраченные деньги"
-              value="expense"
+              value="EXPENSE"
               transactionType={transactionType}
-              onClick={() => setTransactionType("expense")}
+              onClick={() => setTransactionType("EXPENSE")}
               color="red"
               Icon={ArrowUp}
             />

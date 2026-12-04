@@ -1,14 +1,14 @@
 import { Diamond } from "lucide-react";
 
 interface DividerProps {
-  transactionType: "income" | "expense" | null;
+  transactionType: "INCOME" | "EXPENSE" | null;
 }
 
 export default function DividerFinance({ transactionType }: DividerProps) {
   const color =
-    transactionType === "income"
+    transactionType === "INCOME"
       ? "text-green-500"
-      : transactionType === "expense"
+      : transactionType === "EXPENSE"
         ? "text-red-500"
         : "text-gray-400";
 

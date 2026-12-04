@@ -9,7 +9,7 @@ import {
   Wallet,
 } from "lucide-react";
 
-import FinanceTransactionList from "./finance-transaction-list";
+import FinanceTransactionList from "./transaction/finance-transaction-list";
 
 import { useState, useEffect } from "react";
 import "react-calendar/dist/Calendar.css";
@@ -25,7 +25,7 @@ import {
   LucideIcon,
 } from "lucide-react";
 
-import { TransactionModalContent } from "./transaction-modal-content";
+import { TransactionModalContent } from "./transaction/transaction-modal-content";
 import MainModal from "../../ui/main-modal";
 import { FINANCE_SPACES } from "@/graphql/queries/finance/queries/financeSpaces";
 import { FinanceSpaceResponseType } from "@/graphql/types/financeSpaces";
@@ -35,20 +35,20 @@ import DashboardCalendar from "./dashboard-calendar";
 
 import { Link } from "@/i18n/navigation";
 
-import FinanceSpace from "./finance-space";
+import FinanceSpace from "./space/finance-space";
 import { useFinanceTransactions } from "@/lib/hooks/use-finance-transactions";
 import { useFinanceSpace } from "@/lib/contexts/finance-space-context";
 import FinanceOverviewCard from "./finance-overview-card";
+import { TransactionType } from "@/graphql/queries/finance/types/transaction";
 
 export default function Finance() {
   const [selectedDate, setSelectedDate] = useState<Date>(new Date());
 
-  type TransactionType = "income" | "expense";
   type ModalMode = "select" | "direct";
   const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
 
   const [transactionType, setTransactionType] =
-    useState<TransactionType>("income");
+    useState<TransactionType>("INCOME");
 
   const [modalMode, setModalMode] = useState<ModalMode>("select");
 
@@ -310,7 +310,7 @@ export default function Finance() {
                     minute: "2-digit",
                   }),
                 }))}
-                action={() => handleOpenModal("income")}
+                action={() => handleOpenModal("INCOME")}
               />
 
               <FinanceTransactionList
@@ -330,7 +330,7 @@ export default function Finance() {
                     minute: "2-digit",
                   }),
                 }))}
-                action={() => handleOpenModal("expense")}
+                action={() => handleOpenModal("EXPENSE")}
               />
             </div>
           </div>

@@ -1,4 +1,4 @@
-import FinanceSpaceEditForm from "@/components/dashboard/finance/finance-space-edit-form";
+import FinanceSpaceEditForm from "@/components/dashboard/finance/space/finance-space-edit-form";
 
 export default async function Page({
   params,

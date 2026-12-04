@@ -249,6 +249,38 @@ input[type="password"]::-webkit-credentials-auto-fill-button {
 .planola-calendar .react-calendar__navigation__label {
   pointer-events: none !important;
   cursor: default !important;
+}
 
+
+
+
+.custom-scroll-green {
+  scrollbar-width: thin;
+  scrollbar-color: #0f7a4f transparent;
+  margin-right: 3px !important;
+}
+
+.custom-scroll-green::-webkit-scrollbar {
+  width: 3px;
+}
+
+.custom-scroll-green::-webkit-scrollbar-thumb {
+  background-color: #0f7a4f;
+  border-radius: 10px;
+}
+
+.custom-scroll-red {
+  scrollbar-width: thin;
+  scrollbar-color: #ef4444 transparent;
+  margin-right: 3px !important;
+}
+
+.custom-scroll-red::-webkit-scrollbar {
+  width: 3px;
+}
+
+.custom-scroll-red::-webkit-scrollbar-thumb {
+  background-color: #ef4444;
+  border-radius: 10px;
 }
 
