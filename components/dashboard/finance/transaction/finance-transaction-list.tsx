@@ -1,3 +1,4 @@
+import CategoryIcon from "@/components/common/CategoryIcon";
 import { BriefcaseBusiness, Laptop, LucideIcon } from "lucide-react";
 import { ReactNode } from "react";
 
@@ -56,7 +57,7 @@ export default function FinanceTransactionList({
                     <span
                       className={`${iconBg} flex w-8 h-8 md:h-10 md:w-10 items-center justify-center rounded-full`}
                     >
-                      <Icon className="w-4 h-4 md:h-5 md:w-5 text-white" />
+                      <Icon size={20} />
                     </span>
 
                     <span className="flex flex-col text-sm md:text-base">

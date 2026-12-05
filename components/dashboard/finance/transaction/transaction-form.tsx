@@ -12,6 +12,7 @@ import { useFinanceSpace } from "@/lib/contexts/finance-space-context";
 import { useMutation } from "@apollo/client/react";
 import { CREATE_TRANSACTION } from "@/graphql/transaction/mutations/create-transaction";
 import { transactionCategoryConfig } from "./transaction-category-config";
+import { TRANSACTIONS } from "@/graphql/transaction/queries/transactions";
 
 interface TransactionFormProps {
   transactionType: "INCOME" | "EXPENSE";
@@ -21,7 +22,17 @@ export default function TransactionForm({
   transactionType,
 }: TransactionFormProps) {
   const { selectedSpace } = useFinanceSpace();
-  const [createTransaction, { loading }] = useMutation(CREATE_TRANSACTION);
+  const [createTransaction, { loading }] = useMutation(CREATE_TRANSACTION, {
+    refetchQueries: [
+      {
+        query: TRANSACTIONS,
+        variables: {
+          financeSpaceId: selectedSpace?.id,
+        },
+      },
+    ],
+    awaitRefetchQueries: true,
+  });
   const [date, setDate] = useState<Date | null>(new Date());
   const [amount, setAmount] = useState("");
   const [selectedCategory, setSelectedCategory] =

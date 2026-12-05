@@ -101,7 +101,7 @@ export default function FinanceOverviewCard({
         <button
           type="button"
           className="bg-white cursor-pointer py-2 px-4 rounded-full text-black"
-          onClick={() => handleOpenModal("income", "select")}
+          onClick={() => handleOpenModal("INCOME", "select")}
         >
           + Косу
         </button>
