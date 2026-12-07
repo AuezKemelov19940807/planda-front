@@ -1,39 +1,34 @@
-import CategoryIcon from "@/components/common/CategoryIcon";
-import { BriefcaseBusiness, Laptop, LucideIcon } from "lucide-react";
-import { ReactNode } from "react";
+import {
+  Transaction,
+  TransactionType,
+} from "@/graphql/transaction/types/get-transactions";
+import FinanceTransactionItem from "./finance-transaction-item";
 
-type Transaction = {
-  id: number;
-  icon: LucideIcon;
+type Props = {
   title: string;
-  description: string;
-  amount: string;
-  time: string;
-};
-
-type FinanceTransactionListProps = {
-  title: string;
-  totalLabel: string;
-  total: string;
-  color: string;
-  iconBg: string;
   items: Transaction[];
-  action?: () => void;
+  type: TransactionType;
+  total: number;
+  action: () => void;
 };
 
 export default function FinanceTransactionList({
   title,
-  iconBg,
   items,
+  type,
+  total,
   action,
-}: FinanceTransactionListProps) {
+}: Props) {
+  const isIncome = type === "INCOME";
+
+  const iconBg = isIncome ? "bg-green-500" : "bg-red-500";
+  const color = isIncome ? "text-green-500" : "text-red-500";
+  console.log(items);
   return (
-    <div className=" flex flex-col flex-1 w-full">
-      <div className="dark:bg-[#0D1012] border rounded-lg border-light-gray  dark:border-dark-gray">
-        <div className="flex items-center w-full px-2 md:px-4 py-3.5 justify-between">
-          <span className="font-bold flex text-lg items-center gap-x-2">
-            <span>{title}</span>
-          </span>
+    <div className="flex flex-col flex-1 w-full">
+      <div className="dark:bg-[#0D1012] border rounded-lg border-light-gray dark:border-dark-gray">
+        <div className="flex items-center justify-between px-4 py-3.5">
+          <span className="font-bold text-lg">{title}</span>
 
           <button
             type="button"
@@ -43,42 +38,16 @@ export default function FinanceTransactionList({
             + Қосу
           </button>
         </div>
+
         <ul>
           {items.length > 0 ? (
-            items.map((item) => {
-              const Icon = item.icon;
-
-              return (
-                <li
-                  key={item.id}
-                  className="border-t px-2 md:px-4 py-2.5 md:py-3.5 border-light-gray flex justify-between dark:border-dark-gray"
-                >
-                  <div className="flex gap-x-4 items-center">
-                    <span
-                      className={`${iconBg} flex w-8 h-8 md:h-10 md:w-10 items-center justify-center rounded-full`}
-                    >
-                      <Icon size={20} />
-                    </span>
-
-                    <span className="flex flex-col text-sm md:text-base">
-                      <span>{item.title}</span>
-                      <span className="text-zinc-600 text-xs md:text-sm">
-                        {item.description}
-                      </span>
-                    </span>
-                  </div>
-
-                  <div className="flex flex-col">
-                    <span className="pr-2 md:pr-5 text-sm md:text-base">
-                      {item.amount}
-                    </span>
-                    <span className="flex justify-end text-zinc-600 text-xs md:text-sm">
-                      {item.time}
-                    </span>
-                  </div>
-                </li>
-              );
-            })
+            items.map((item) => (
+              <FinanceTransactionItem
+                key={item.id}
+                transaction={item}
+                iconBg={iconBg}
+              />
+            ))
           ) : (
             <li className="border-t border-light-gray dark:border-dark-gray py-8 px-4 text-center">
               <p className="text-sm text-zinc-500">Әзірге операциялар жоқ</p>
@@ -88,6 +57,16 @@ export default function FinanceTransactionList({
             </li>
           )}
         </ul>
+
+        <div className="border-t border-light-gray dark:border-dark-gray px-4 py-3 flex justify-between">
+          <span className="text-sm text-zinc-500">
+            {isIncome ? "Күндік жалпы табыс:" : "Күндік жалпы шығын:"}
+          </span>
+
+          <span className={`font-semibold ${color}`}>
+            {total.toLocaleString("ru-RU")} тг
+          </span>
+        </div>
       </div>
     </div>
   );

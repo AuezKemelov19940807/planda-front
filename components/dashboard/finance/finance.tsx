@@ -1,45 +1,24 @@
 "use client";
-import {
-  BriefcaseBusiness,
-  Car,
-  Laptop,
-  Settings,
-  ShoppingCart,
-  Utensils,
-  Wallet,
-} from "lucide-react";
-
-import FinanceTransactionList from "./transaction/finance-transaction-list";
-
+import { useQuery } from "@apollo/client/react";
 import { useState, useEffect } from "react";
 import "react-calendar/dist/Calendar.css";
-import {
-  Briefcase,
-  TrendingUp,
-  Gift,
-  Landmark,
-  Coins,
-  HandCoins,
-  PiggyBank,
-  BadgeDollarSign,
-  LucideIcon,
-} from "lucide-react";
-
-import { TransactionModalContent } from "./transaction/transaction-modal-content";
-import MainModal from "../../ui/main-modal";
 import { FINANCE_SPACES } from "@/graphql/queries/finance/queries/financeSpaces";
 import { FinanceSpaceResponseType } from "@/graphql/types/financeSpaces";
-import { useQuery } from "@apollo/client/react";
+import { Wallet } from "lucide-react";
+import FinanceTransactionList from "./transaction/finance-transaction-list";
+import { TransactionModalContent } from "./transaction/transaction-modal-content";
 
 import DashboardCalendar from "./dashboard-calendar";
+import MainModal from "../../ui/main-modal";
 
-import { Link } from "@/i18n/navigation";
-
-import FinanceSpace from "./space/finance-space";
 import { useFinanceTransactions } from "@/lib/hooks/use-finance-transactions";
 import { useFinanceSpace } from "@/lib/contexts/finance-space-context";
 import FinanceOverviewCard from "./finance-overview-card";
-import { TransactionType } from "@/graphql/queries/finance/types/transaction";
+
+import FinanceTop from "./finance-top";
+import { useFinanceSummary } from "@/lib/hooks/use-finance-summary";
+import { TransactionType } from "@/graphql/transaction/types/get-transactions";
+import FinanceCalendarCard from "./transaction/finance-calendar-card";
 
 export default function Finance() {
   const [selectedDate, setSelectedDate] = useState<Date>(new Date());
@@ -65,111 +44,6 @@ export default function Finance() {
     setIsModalOpen(false);
   };
 
-  type IncomeCategory = {
-    id: number;
-    title: string;
-    icon: LucideIcon;
-  };
-
-  const incomes = [
-    {
-      id: 1,
-      icon: BriefcaseBusiness,
-      title: "Жалақы",
-      description: "Негізгі жұмыс",
-      amount: "400 000 тг",
-      time: "05:32",
-    },
-    {
-      id: 2,
-      icon: Laptop,
-      title: "Фриланс",
-      description: "Upwork",
-      amount: "250 000 тг",
-      time: "08:11",
-    },
-  ];
-
-  const expenses = [
-    {
-      id: 1,
-      icon: ShoppingCart,
-      title: "Азық-түлік",
-      description: "Magnum",
-      amount: "18 450 тг",
-      time: "09:20",
-    },
-    {
-      id: 2,
-      icon: Car,
-      title: "Жанармай",
-      description: "Qazaq Oil",
-      amount: "15 000 тг",
-      time: "11:45",
-    },
-    {
-      id: 3,
-      icon: Utensils,
-      title: "Түскі ас",
-      description: "Coffee Boom",
-      amount: "6 800 тг",
-      time: "13:15",
-    },
-  ];
-
-  const incomeCategories: IncomeCategory[] = [
-    {
-      id: 1,
-      title: "Зарплата",
-      icon: Briefcase,
-    },
-    {
-      id: 2,
-      title: "Фриланс",
-      icon: Laptop,
-    },
-    {
-      id: 3,
-      title: "Бизнес",
-      icon: TrendingUp,
-    },
-    {
-      id: 4,
-      title: "Инвестиции",
-      icon: Landmark,
-    },
-    {
-      id: 5,
-      title: "Подарок",
-      icon: Gift,
-    },
-    {
-      id: 6,
-      title: "Кэшбэк",
-      icon: Wallet,
-    },
-    {
-      id: 7,
-      title: "Бонус",
-      icon: BadgeDollarSign,
-    },
-    {
-      id: 8,
-      title: "Возврат долга",
-      icon: HandCoins,
-    },
-    {
-      id: 9,
-      title: "Накопления",
-      icon: PiggyBank,
-    },
-    {
-      id: 10,
-      title: "Другое",
-      icon: Coins,
-    },
-  ];
-
   const {
     data: transactionsData,
     loading: transactionsLoading,
@@ -182,106 +56,17 @@ export default function Finance() {
     error: spacesError,
   } = useQuery<FinanceSpaceResponseType>(FINANCE_SPACES);
 
-  const { financeSpaces, setFinanceSpaces, selectedSpace, setSelectedSpace } =
+  const { setFinanceSpaces, selectedSpace, setSelectedSpace } =
     useFinanceSpace();
   const transactions = transactionsData?.transactions ?? [];
 
-  const income = transactions.reduce(
-    (total, transaction) =>
-      transaction.type === "INCOME" ? total + transaction.amount : total,
-    0,
-  );
-
-  const expense = transactions.reduce(
-    (total, transaction) =>
-      transaction.type === "EXPENSE" ? total + transaction.amount : total,
-    0,
-  );
-
-  const balance = income - expense;
-
-  // Получаем дату в формате YYYY-MM-DD
-  const getDateKey = (date: Date | string) => {
-    if (typeof date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(date)) {
-      return date;
-    }
-
-    const parsedDate = new Date(date);
-
-    if (Number.isNaN(parsedDate.getTime())) return "";
-
-    const year = parsedDate.getFullYear();
-    const month = String(parsedDate.getMonth() + 1).padStart(2, "0");
-    const day = String(parsedDate.getDate()).padStart(2, "0");
-
-    return `${year}-${month}-${day}`;
-  };
-
-  const selectedDateKey = getDateKey(selectedDate);
-
-  // Транзакции выбранного дня
-  const dailyTransactions = transactions.filter(
-    (transaction) => getDateKey(transaction.date) === selectedDateKey,
-  );
-
-  const dailyOperationCount = dailyTransactions.length;
-
-  // Доходы выбранного дня
-  const dailyIncomes = dailyTransactions.filter(
-    (transaction) => transaction.type === "INCOME",
-  );
-
-  // Расходы выбранного дня
-  const dailyExpenses = dailyTransactions.filter(
-    (transaction) => transaction.type === "EXPENSE",
-  );
-
-  // Суммы за выбранный день
-  const dailyIncome = dailyIncomes.reduce(
-    (total, transaction) => total + transaction.amount,
-    0,
-  );
-
-  const dailyExpense = dailyExpenses.reduce(
-    (total, transaction) => total + transaction.amount,
-    0,
-  );
-
-  const formattedDate = selectedDate.toLocaleDateString("ru-RU", {
-    day: "numeric",
-    month: "long",
-  });
-
-  const expensePercentage =
-    income > 0 ? Math.min((expense / income) * 100, 100) : 0;
-
-  const remainingPercentage = 100 - expensePercentage;
-
-  useEffect(() => {
-    if (!spacesData?.financeSpaces) return;
-
-    setFinanceSpaces(spacesData.financeSpaces);
-
-    if (!selectedSpace) {
-      setSelectedSpace(spacesData.financeSpaces[0] ?? null);
-    }
-  }, [spacesData, setFinanceSpaces, setSelectedSpace]);
+  const summary = useFinanceSummary(transactions, selectedDate);
 
   return (
     <div>
       <div className="flex flex-col gap-x-5 mb-5">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-x-2.5">
-            <h2 className="font-semibold text-2xl">Финансы</h2>
-            <Link
-              href={`/dashboard/finance/${selectedSpace?.slug}/settings`}
-              className="cursor-pointer"
-            >
-              <Settings />
-            </Link>
-          </div>
-          <FinanceSpace />
-        </div>
+        {/* Finance top */}
+        <FinanceTop />
       </div>
 
       <div className="flex gap-x-6">
@@ -291,79 +76,30 @@ export default function Finance() {
             selectedDate={selectedDate}
             handleOpenModal={handleOpenModal}
           />
-          <div>
-            <div className="flex gap-x-6">
-              <FinanceTransactionList
-                title="Табыстар"
-                totalLabel="Күндік жалпы табыс:"
-                total={`${dailyIncome.toLocaleString("ru-RU")} тг`}
-                color="text-green-500"
-                iconBg="bg-green-500"
-                items={dailyIncomes.map((transaction) => ({
-                  id: transaction.id,
-                  icon: Wallet,
-                  title: "Доход",
-                  description: transaction.comment ?? "",
-                  amount: `${transaction.amount.toLocaleString("ru-RU")} тг`,
-                  time: new Date(transaction.date).toLocaleTimeString("ru-RU", {
-                    hour: "2-digit",
-                    minute: "2-digit",
-                  }),
-                }))}
-                action={() => handleOpenModal("INCOME")}
-              />
+          {/* Transaction List */}
+          <div className="flex gap-x-6">
+            <FinanceTransactionList
+              title="Табыстар"
+              type="INCOME"
+              items={summary.dailyIncomes}
+              total={summary.dailyIncome}
+              action={() => handleOpenModal("INCOME")}
+            />
 
-              <FinanceTransactionList
-                title="Шығындар"
-                totalLabel="Күндік жалпы шығын:"
-                total={`${dailyExpense.toLocaleString("ru-RU")} тг`}
-                color="text-red-500"
-                iconBg="bg-red-500"
-                items={dailyExpenses.map((transaction) => ({
-                  id: transaction.id,
-                  icon: Wallet,
-                  title: "Расход",
-                  description: transaction.comment ?? "",
-                  amount: `${transaction.amount.toLocaleString("ru-RU")} тг`,
-                  time: new Date(transaction.date).toLocaleTimeString("ru-RU", {
-                    hour: "2-digit",
-                    minute: "2-digit",
-                  }),
-                }))}
-                action={() => handleOpenModal("EXPENSE")}
-              />
-            </div>
+            <FinanceTransactionList
+              title="Шығындар"
+              type="EXPENSE"
+              items={summary.dailyExpenses}
+              total={summary.dailyExpense}
+              action={() => handleOpenModal("EXPENSE")}
+            />
           </div>
         </div>
         {/* Calendar */}
-        <div className="flex-2/5 h-fit dark:bg-[#0D1012] border rounded-lg border-light-gray  dark:border-dark-gray p-5">
-          <DashboardCalendar value={selectedDate} onChange={setSelectedDate} />
-          <div className="border-t pt-4 flex flex-col gap-y-2.5">
-            <div className="font-extrabold">
-              <span>{formattedDate} · </span>
-              <span>{dailyOperationCount} операций</span>
-            </div>
-            <div className="flex items-center justify-between">
-              <span className="text-[#0B6B45]">
-                {" "}
-                Табыс +{dailyIncome.toLocaleString("ru-RU")} тг
-              </span>
-              <span className="text-red-700">
-                Шығын −{dailyExpense.toLocaleString("ru-RU")} тг
-              </span>
-            </div>
-            <div className="flex gap-x-4">
-              <span className="flex gap-x-2.5 items-center">
-                <span className="w-2.5 h-2.5 bg-[#0B6B45] rounded-full flex items-center justify-center"></span>
-                <span className="text-[#0B6B45]">Табыс</span>
-              </span>
-              <span className="flex gap-x-2.5 items-center">
-                <span className="w-2.5 h-2.5 bg-red-700 rounded-full flex items-center justify-center"></span>
-                <span className="text-red-700">Шығын</span>
-              </span>
-            </div>
-          </div>
-        </div>
+        <FinanceCalendarCard
+          selectedDate={selectedDate}
+          onChange={setSelectedDate}
+        />
       </div>
 
       <MainModal open={isModalOpen} onClose={handleCloseModal}>

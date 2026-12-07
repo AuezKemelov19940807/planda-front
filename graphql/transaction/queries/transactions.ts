@@ -9,6 +9,12 @@ export const TRANSACTIONS = gql`
       financeSpaceId
       type
       comment
+      category {
+        name
+        icon
+        type
+        id
+      }
     }
   }
 `;

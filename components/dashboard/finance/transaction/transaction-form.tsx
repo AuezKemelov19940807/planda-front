@@ -35,6 +35,7 @@ export default function TransactionForm({
   });
   const [date, setDate] = useState<Date | null>(new Date());
   const [amount, setAmount] = useState("");
+  const [comment, setComment] = useState<string>("");
   const [selectedCategory, setSelectedCategory] =
     useState<CategoryProps | null>(null);
 
@@ -64,6 +65,7 @@ export default function TransactionForm({
         variables: {
           input: {
             amount: Number(amount),
+            comment: comment,
             categoryId: selectedCategory.id,
             financeSpaceId: selectedSpace.id,
             type: transactionType === "INCOME" ? "INCOME" : "EXPENSE",
@@ -117,6 +119,7 @@ export default function TransactionForm({
             <textarea
               className="w-full outline-none bg-transparent resize-none"
               placeholder="Комментарий"
+              onChange={(e) => setComment(e.target.value)}
             />
           </span>
         </label>

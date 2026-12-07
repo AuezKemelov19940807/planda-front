@@ -6,12 +6,14 @@ interface CategoryIconProps {
   name?: string;
   size?: number;
   className?: string;
+  color?: string;
 }
 
 export default function CategoryIcon({
   name,
   size = 20,
   className,
+  color,
 }: CategoryIconProps) {
   const icon = CATEGORY_ICONS.find((item) => item.name === name);
 
@@ -19,5 +21,5 @@ export default function CategoryIcon({
 
   if (!Icon) return null;
 
-  return <Icon size={size} className={className} />;
+  return <Icon size={size} className={className} color={color} />;
 }
