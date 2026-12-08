@@ -1,6 +1,8 @@
+
 "use client";
+
 import { useClickOutside } from "@/lib/hooks/useClickOutside";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { AnimatePresence, motion } from "framer-motion";
 import "react-datepicker/dist/react-datepicker.css";
@@ -18,12 +20,14 @@ interface TransactionFormCategoryProps {
   color: ColorStyles;
   transactionType: "INCOME" | "EXPENSE";
   onChange: (category: CategoryProps | null) => void;
+  initialCategoryId?: string | null;
 }
 
 export default function TransactionFormCategory({
   color,
   transactionType,
   onChange,
+  initialCategoryId,
 }: TransactionFormCategoryProps) {
   const { selectedSpace } = useFinanceSpace();
 
@@ -36,19 +40,36 @@ export default function TransactionFormCategory({
   });
 
   const categories: CategoryProps[] = (data?.categories ?? []).filter(
-    (category) =>
-      category.type === (transactionType === "INCOME" ? "INCOME" : "EXPENSE"),
+    (category) => category.type === transactionType
   );
 
-  const [isCategoryOpen, setIsCategoryOpen] = useState<boolean>(false);
+  const [isCategoryOpen, setIsCategoryOpen] = useState(false);
   const [selectedCategory, setSelectedCategory] =
     useState<CategoryProps | null>(null);
-  const ref = useClickOutside<HTMLLabelElement>(() => setIsCategoryOpen(false));
-  const config = transactionCategoryConfig[transactionType];
 
+  const ref = useClickOutside<HTMLLabelElement>(() =>
+    setIsCategoryOpen(false)
+  );
+
+  const config = transactionCategoryConfig[transactionType];
   const { activeBorder, scrollClass } = config;
+
+  // Устанавливаем начальную категорию после загрузки списка
+  useEffect(() => {
+    if (!initialCategoryId || !categories.length) return;
+
+    const initialCategory = categories.find(
+      (category) => category.id === initialCategoryId
+    );
+
+    if (initialCategory) {
+      setSelectedCategory(initialCategory);
+      onChange(initialCategory);
+    }
+  }, [initialCategoryId, data?.categories]);
+
   const toggleCategoryDropdown = () => {
-    setIsCategoryOpen(!isCategoryOpen);
+    setIsCategoryOpen((prev) => !prev);
   };
 
   const handleCategorySelect = (category: CategoryProps) => {
@@ -56,18 +77,22 @@ export default function TransactionFormCategory({
     onChange(category);
     setIsCategoryOpen(false);
   };
+
   return (
     <label className="relative" htmlFor="" ref={ref}>
-      <span className="text-sm font-semibold ">Категория</span>
+      <span className="text-sm font-semibold">Категория</span>
+
       <div
         onClick={toggleCategoryDropdown}
-        className={` ${isCategoryOpen ? activeBorder : "border-gray-400"} flex cursor-pointer border p-5 max-h-16.25   rounded-lg items-center gap-x-4 justify-between`}
+        className={`${
+          isCategoryOpen ? activeBorder : "border-gray-400"
+        } flex cursor-pointer items-center justify-between gap-x-4 rounded-lg border p-5 max-h-16.25`}
       >
         <span className="flex items-center gap-x-4">
           {selectedCategory ? (
             <>
               <span
-                className={`${color.bg} w-10 h-10 rounded-full flex items-center justify-center`}
+                className={`${color.bg} flex h-10 w-10 items-center justify-center rounded-full`}
               >
                 <CategoryIcon
                   name={selectedCategory.icon}
@@ -75,60 +100,65 @@ export default function TransactionFormCategory({
                   className="text-white"
                 />
               </span>
+
               <span>{selectedCategory.name}</span>
             </>
           ) : (
             <>
               <Shapes className={color.text} />
-              <span className="text-gray-500">Выберите категорию</span>
+              <span className="text-gray-500">
+                {loading ? "Загрузка..." : "Выберите категорию"}
+              </span>
             </>
           )}
         </span>
 
         <span
-          className={`transition-transform ${isCategoryOpen ? "rotate-180" : ""}`}
+          className={`transition-transform ${
+            isCategoryOpen ? "rotate-180" : ""
+          }`}
         >
           <ChevronDown className={color.text} />
         </span>
       </div>
+
       <AnimatePresence>
         {isCategoryOpen && (
           <div
-            className={`${isCategoryOpen ? activeBorder : "border-gray-400"} ${scrollClass} rounded-lg mt-2 overflow-hidden absolute w-full z-10 bg-white dark:bg-[#0D1012]  border`}
+            className={`${activeBorder} ${scrollClass} absolute z-10 mt-2 w-full overflow-hidden rounded-lg border bg-white dark:bg-[#0D1012]`}
           >
             <motion.div
               initial={{ opacity: 0, y: -10, scale: 0.98 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -10, scale: 0.98 }}
               transition={{ duration: 0.2 }}
-              className={`   overflow-y-auto `}
             >
-              <ul className={`${scrollClass}  max-h-75 overflow-y-auto`}>
-                {categories.map((category) => {
-                  return (
-                    <li
-                      key={category.id}
-                      onClick={() => handleCategorySelect(category)}
-                      className="flex items-center gap-x-4 px-4 py-2 hover:bg-gray-100 dark:hover:bg-dark-gray cursor-pointer"
+              <ul className={`${scrollClass} max-h-75 overflow-y-auto`}>
+                {categories.map((category) => (
+                  <li
+                    key={category.id}
+                    onClick={() => handleCategorySelect(category)}
+                    className="flex cursor-pointer items-center gap-x-4 px-4 py-2 hover:bg-gray-100 dark:hover:bg-dark-gray"
+                  >
+                    <span
+                      className={`${color.bg} flex h-10 w-10 items-center justify-center rounded-full`}
                     >
-                      <span
-                        className={`${color.bg} w-10 h-10 rounded-full flex items-center justify-center`}
-                      >
-                        <CategoryIcon
-                          name={category.icon ?? undefined}
-                          size={20}
-                          className="text-white"
-                        />
-                      </span>
-                      <span>{category.name}</span>
-                    </li>
-                  );
-                })}
+                      <CategoryIcon
+                        name={category.icon ?? undefined}
+                        size={20}
+                        className="text-white"
+                      />
+                    </span>
+
+                    <span>{category.name}</span>
+                  </li>
+                ))}
               </ul>
-              <div className="border-t flex items-center justify-center border-gray-200 dark:border-gray-700">
+
+              <div className="flex items-center justify-center border-t border-gray-200 dark:border-gray-700">
                 <Link
                   href="/dashboard/finance/personal/settings"
-                  className={`flex items-center gap-x-3 px-4 py-3 ${color.text} hover:bg-gray-100 dark:hover:bg-dark-gray transition-colors`}
+                  className={`flex items-center gap-x-3 px-4 py-3 ${color.text} transition-colors hover:bg-gray-100 dark:hover:bg-dark-gray`}
                 >
                   <CirclePlus size={20} />
                   <span className="text-sm font-medium">

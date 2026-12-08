@@ -6,7 +6,7 @@ import TransactionForm from "./transaction-form";
 import TransactionTypeCard from "./transaction-type-card";
 import DividerFinance from "../divider-finance";
 import { div } from "framer-motion/client";
-import { TransactionType } from "@/graphql/queries/finance/types/transaction";
+import { TransactionType } from "@/graphql/transaction/types/get-transactions";
 
 interface ModalContentProps {
   onClose: () => void;
